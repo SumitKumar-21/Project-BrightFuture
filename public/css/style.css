@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bs-primary: #050510;
+  --bs-primary-rgb: 5, 5, 16;
+  --bs-link-color: #111111;
+  --bs-link-color-rgb: 17, 17, 17;
+  --bs-link-hover-color: #000000;
+  --bs-link-hover-color-rgb: 0, 0, 0;
+  --bs-focus-ring-color: rgba(5, 5, 16, .2);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #050505;
+  background: #ffffff;
+}
+
+a { color: #111111; }
+a:hover { color: #000000; }
+
+.hero-section { background: linear-gradient(135deg, #f1f1f3 0%, #ffffff 60%); }
+
+.brand-icon { font-size: 1.4rem; }
+.brand-icon-lg { font-size: 3rem; }
+
+.avatar-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #050510; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1.1rem; flex-shrink: 0;
+}
+
+/* Monochrome Bootstrap component theme */
+.text-primary { color: #050510 !important; }
+.bg-primary { background-color: #050510 !important; }
+.bg-primary-subtle { background-color: #f1f1f3 !important; }
+.border-primary { border-color: #050510 !important; }
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #050510;
+  --bs-btn-border-color: #050510;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #22222b;
+  --bs-btn-hover-border-color: #22222b;
+  --bs-btn-focus-shadow-rgb: 5, 5, 16;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #000;
+  --bs-btn-active-border-color: #000;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #6c6c72;
+  --bs-btn-disabled-border-color: #6c6c72;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #050510;
+  --bs-btn-border-color: #b8b8bd;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #050510;
+  --bs-btn-hover-border-color: #050510;
+  --bs-btn-focus-shadow-rgb: 5, 5, 16;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #050510;
+  --bs-btn-active-border-color: #050510;
+}
+
+.btn-outline-danger,
+.btn-outline-warning,
+.btn-outline-success,
+.btn-outline-info {
+  --bs-btn-color: #29292f;
+  --bs-btn-border-color: #a9a9ae;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #29292f;
+  --bs-btn-hover-border-color: #29292f;
+  --bs-btn-focus-shadow-rgb: 41, 41, 47;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #050510;
+  --bs-btn-active-border-color: #050510;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: #55555d;
+  box-shadow: 0 0 0 .25rem rgba(5, 5, 16, .12);
+}
+
+.form-check-input:checked {
+  background-color: #050510;
+  border-color: #050510;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  color: #050505;
+  background-color: #ececef;
+}
+
+/* Convert existing contextual cards and labels to neutral shades. */
+.bg-success-subtle,
+.bg-info-subtle,
+.bg-warning-subtle,
+.bg-danger-subtle,
+.bg-secondary-subtle { background-color: #f4f4f5 !important; }
+
+.border-success,
+.border-info,
+.border-warning,
+.border-danger,
+.border-secondary { border-color: #d7d7da !important; }
+
+.text-success,
+.text-info,
+.text-warning,
+.text-danger { color: #26262b !important; }
+
+.badge.bg-danger,
+.badge.bg-success,
+.badge.bg-info,
+.badge.bg-warning {
+  color: #fff !important;
+  background-color: #29292f !important;
+}
+
+.alert-success,
+.alert-danger,
+.alert-warning,
+.alert-info {
+  color: #151519;
+  background-color: #f2f2f3;
+  border-color: #d2d2d5;
+}
+
+/* Resource type badges use subtle grayscale differences instead of colour. */
+.type-badge-notes               { background:#e6e6e8; color:#111114; }
+.type-badge-video-lecture       { background:#eeeeef; color:#222226; }
+.type-badge-practice-paper      { background:#dedee1; color:#111114; }
+.type-badge-previous-year-paper { background:#f3f3f4; color:#29292d; }
+.type-badge-syllabus            { background:#e9e9eb; color:#1c1c20; }
+.badge { font-weight: 500; }
+
+.btn-xs { padding: .2rem .5rem; font-size: .75rem; }
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.border-dashed { border-style: dashed !important; }
+.w-fit { width: fit-content; }
+.flex-1 { flex: 1; }
+
+.exam-card:hover { transform: translateY(-2px); transition: transform .2s; }
+
+.timeline-item { position: relative; }

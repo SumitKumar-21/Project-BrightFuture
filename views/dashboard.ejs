@@ -1,0 +1,118 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+<main class="container py-5">
+  <% if (success.length) { %><div class="alert alert-success"><%= success[0] %></div><% } %>
+
+  <!-- Profile header -->
+  <div class="d-flex align-items-center gap-4 mb-5">
+    <div class="avatar-circle"><%= dbUser.name.slice(0,2).toUpperCase() %></div>
+    <div class="flex-1">
+      <h2 class="fw-bold mb-0">Welcome back, <%= dbUser.name.split(' ')[0] %>!</h2>
+      <p class="text-muted mb-0"><%= dbUser.email %></p>
+    </div>
+    <a href="/library" class="btn btn-outline-primary"><i class="bi bi-book me-2"></i>Browse Library</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="row g-3 mb-5">
+    <% [['bi-book','24','Resources Browsed'],['bi-bookmark-check',savedResources.length,'Saved Resources'],['bi-download','8','Downloads'],['bi-graph-up','5 days','Study Streak']].forEach(([icon,val,label]) => { %>
+    <div class="col-6 col-md-3">
+      <div class="card text-center">
+        <div class="card-body py-4">
+          <i class="bi <%= icon %> fs-4 text-primary d-block mb-2"></i>
+          <div class="fw-bold fs-4"><%= val %></div>
+          <div class="text-muted small"><%= label %></div>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <ul class="nav nav-tabs mb-4" id="dashTab">
+        <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#saved">Saved (<%= savedResources.length %>)</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#explore">Explore</a></li>
+      </ul>
+      <div class="tab-content">
+        <!-- Saved tab -->
+        <div class="tab-pane fade show active" id="saved">
+          <% if (savedResources.length === 0) { %>
+          <div class="text-center border border-dashed rounded-3 p-5">
+            <i class="bi bi-bookmark fs-1 text-muted d-block mb-3"></i>
+            <h5>No saved resources yet</h5>
+            <p class="text-muted">Browse the library and save resources to find them here.</p>
+            <a href="/library" class="btn btn-sm btn-primary">Go to Library</a>
+          </div>
+          <% } else { %>
+          <div class="d-flex flex-column gap-3">
+            <% savedResources.forEach(r => { %>
+            <div class="card">
+              <div class="card-body d-flex align-items-start gap-3">
+                <div class="flex-1">
+                  <div class="d-flex gap-2 mb-1">
+                    <span class="badge type-badge-<%= r.type.toLowerCase().replace(/ /g,'-') %>"><%= r.type %></span>
+                    <span class="badge bg-light text-dark border"><%= r.subject %></span>
+                  </div>
+                  <h6 class="mb-0"><%= r.title %></h6>
+                  <small class="text-muted"><%= r.standard %></small>
+                </div>
+                <div class="d-flex gap-2">
+                  <form action="/library/<%= r.id %>/save" method="POST">
+                    <button class="btn btn-sm btn-outline-warning" title="Unsave"><i class="bi bi-bookmark-check-fill"></i></button>
+                  </form>
+                  <a href="/library/<%= r.id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-chevron-right"></i></a>
+                </div>
+              </div>
+            </div>
+            <% }) %>
+          </div>
+          <% } %>
+        </div>
+        <!-- Explore tab -->
+        <div class="tab-pane fade" id="explore">
+          <div class="row row-cols-2 row-cols-md-3 g-3">
+            <% exams.forEach(exam => { %>
+            <div class="col">
+              <a href="/library?exam=<%= exam.id %>" class="card h-100 text-decoration-none text-dark bg-<%= exam.colorClass %>-subtle border-<%= exam.colorClass %>">
+                <div class="card-body">
+                  <div class="fs-2 mb-1"><%= exam.icon %></div>
+                  <div class="fw-semibold"><%= exam.shortName %></div>
+                  <div class="text-muted small"><%= exam.totalResources %> resources</div>
+                </div>
+              </a>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h6 class="fw-semibold"><i class="bi bi-bell text-primary me-2"></i>Recent Updates</h6>
+          <hr>
+          <% updates.forEach((u,i) => { %>
+          <div class="<%= i < updates.length-1 ? 'mb-3 pb-3 border-bottom' : '' %>">
+            <p class="small fw-semibold mb-0"><%= u.title %></p>
+            <small class="text-muted"><%= new Date(u.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) %></small>
+          </div>
+          <% }) %>
+          <a href="/updates" class="btn btn-sm btn-outline-secondary w-100 mt-2">View all <i class="bi bi-chevron-right"></i></a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h6 class="fw-semibold mb-3">Quick Study Stats</h6>
+          <% [['This week','3h 20m'],['This month','18h 45m'],['Exams tracking','2']].forEach(([l,v]) => { %>
+          <div class="d-flex justify-content-between small mb-2">
+            <span class="text-muted"><%= l %></span><span class="fw-semibold"><%= v %></span>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

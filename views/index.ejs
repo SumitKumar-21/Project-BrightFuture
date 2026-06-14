@@ -1,0 +1,101 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <!-- Hero -->
+  <section class="hero-section py-5">
+    <div class="container text-center py-4">
+      <!-- <span class="badge bg-primary-subtle text-primary mb-3 fs-6 px-3 py-2">🎓 Your Exam Prep Companion</span> -->
+      <% if(!user){ %>
+<h3 class="display-6 fw-bold mb-3">Everything You Need to Crack Your Exam </h3>
+      <p class="lead text-muted mb-4 mx-auto" style="max-width:600px">
+        Access curated notes,Well structured Roadmap with Resources, previous year papers, video lectures, and real-time updates for IIT JEE, IOE, CEE, Compex, ICCR, and NEB Exams — all in one place.
+      </p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="/library" class="btn btn-primary btn"><i class="bi bi-book me-2"></i>Explore Library</a>
+        <a href="/auth/login?tab=register" class="btn btn-outline-primary btn-lg"> Join </a>
+
+     <% } %>
+      
+        <% if (user) { %>
+          <!-- <a href="/auth/login?tab=register" class="btn btn-outline-primary btn-lg">Get Started Free</a> -->
+          <h3 class="display-6 fw-bold mb-3">Hey <%=user.name%> </h3>
+          <a href="/library" class="btn btn-primary btn"><i class="bi bi-book me-2"></i>Explore Library</a>
+        <% } %> 
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <!-- <section class="bg-light border-top border-bottom py-4">
+    <div class="container">
+      <div class="row text-center g-3">
+        <% [['bi-file-earmark-text','800+','Study Resources'],['bi-book','8','Exams Covered'],['bi-people','25K+','Active Students'],['bi-graph-up','98%','Success Rate']].forEach(([icon,val,label]) => { %>
+        <div class="col-6 col-md-3">
+          <i class="bi <%= icon %> fs-4 text-primary"></i>
+          <div class="fw-bold fs-4 mt-1"><%= val %></div>
+          <div class="text-muted small"><%= label %></div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Exams Grid -->
+  <section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-semibold mb-0">Explore Exams</h2>
+      <a href="/exams" class="btn btn-sm btn-outline-secondary">View all <i class="bi bi-chevron-right"></i></a>
+    </div>
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3">
+      <% exams.forEach(exam => { %>
+      <div class="col">
+        <a href="/library?exam=<%= exam.id %>" class="exam-card card h-100 border text-decoration-none text-dark bg-<%= exam.colorClass %>-subtle border-<%= exam.colorClass %>">
+          <div class="card-body">
+            <div class="fs-2 mb-2"><%= exam.icon %></div>
+            <div class="fw-semibold"><%= exam.shortName %></div>
+            <div class="text-muted small"><%= exam.totalResources %> resources</div>
+          </div>
+        </a>
+      </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Latest Updates -->
+  <section class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-semibold mb-0"><i class="bi bi-bell text-primary me-2"></i>Latest Updates</h2>
+      <a href="/updates" class="btn btn-sm btn-outline-secondary">View all <i class="bi bi-chevron-right"></i></a>
+    </div>
+    <div class="row g-3">
+      <% updates.forEach(update => { %>
+      <div class="col-md-6">
+        <div class="card h-100 <%= update.isImportant ? 'border-danger' : '' %>">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h6 class="mb-0"><%= update.title %></h6>
+              <% if (update.isImportant) { %><span class="badge bg-danger ms-2">Hot</span><% } %>
+            </div>
+            <span class="badge bg-secondary-subtle text-secondary mb-2"><%= update.category %></span>
+            <p class="text-muted small mb-1"><%= update.content.substring(0,120) %>...</p>
+            <div class="text-muted small"><%= new Date(update.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) %></div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <% if (!user) { %>
+  <section class="bg-primary-subtle border-top py-5 text-center">
+    <div class="container">
+      <h2 class="fw-bold mb-3">Ready to Ace Your Exam?</h2>
+      <p class="text-muted mb-4">Create a free account to access the full library, Make your own collection of resouces, Track your progess </p>
+      <a href="/auth/login?tab=register" class="btn btn-primary btn-lg">Join BrightFuture for  Free <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </section>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

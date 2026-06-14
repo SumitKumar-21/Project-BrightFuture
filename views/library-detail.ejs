@@ -1,0 +1,75 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+<main class="container py-5">
+  <% if (success.length) { %><div class="alert alert-success"><%= success[0] %></div><% } %>
+  <a href="/library" class="btn btn-sm btn-outline-secondary mb-4"><i class="bi bi-arrow-left me-1"></i>Back to Library</a>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge type-badge-<%= resource.type.toLowerCase().replace(/ /g,'-') %>"><%= resource.type %></span>
+        <% if (exam) { %><span class="badge bg-secondary-subtle text-dark border"><%= exam.shortName %></span><% } %>
+        <span class="badge bg-secondary-subtle text-dark border"><%= resource.subject %></span>
+        <span class="badge bg-secondary-subtle text-dark border"><%= resource.standard %></span>
+      </div>
+      <h1 class="fw-bold mb-3"><%= resource.title %></h1>
+      <p class="text-muted lead"><%= resource.description %></p>
+
+      <!-- Preview placeholder -->
+      <div class="bg-light border rounded-3 d-flex flex-column align-items-center justify-content-center py-5 mt-4">
+        <i class="bi bi-file-earmark-text fs-1 text-muted mb-3"></i>
+        <p class="text-muted mb-3">Preview available after download</p>
+        <form action="/library/<%= resource.id %>/download" method="POST">
+          <button type="submit" class="btn btn-primary"><i class="bi bi-download me-2"></i>Download</button>
+        </form>
+      </div>
+
+      <!-- Tags -->
+      <div class="mt-4">
+        <p class="fw-semibold small"><i class="bi bi-tags me-1"></i>Tags</p>
+        <div class="d-flex flex-wrap gap-2">
+          <% resource.tags.forEach(tag => { %>
+          <span class="badge bg-light text-dark border">#<%= tag %></span>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card mb-3">
+        <div class="card-body d-grid gap-2">
+          <form action="/library/<%= resource.id %>/download" method="POST">
+            <button class="btn btn-primary w-100"><i class="bi bi-download me-2"></i>Download</button>
+          </form>
+          <form action="/library/<%= resource.id %>/save" method="POST">
+            <button class="btn <%= isSaved ? 'btn-warning' : 'btn-outline-secondary' %> w-100">
+              <i class="bi bi-bookmark<%= isSaved ? '-check-fill' : '' %> me-2"></i><%= isSaved ? 'Saved' : 'Save' %>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-body">
+          <h6 class="fw-semibold mb-3">Details</h6>
+          <hr>
+          <ul class="list-unstyled small text-muted mb-0 d-flex flex-column gap-2">
+            <li><i class="bi bi-person me-2"></i><%= resource.author %></li>
+            <li><i class="bi bi-calendar me-2"></i><%= new Date(resource.uploadDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) %></li>
+            <li><i class="bi bi-download me-2"></i><%= resource.downloads.toLocaleString() %> downloads</li>
+            <% if (resource.pages) { %><li><i class="bi bi-file-earmark me-2"></i><%= resource.pages %> pages</li><% } %>
+            <% if (resource.duration) { %><li><i class="bi bi-clock me-2"></i><%= resource.duration %></li><% } %>
+          </ul>
+        </div>
+      </div>
+      <% if (exam) { %>
+      <div class="card">
+        <div class="card-body">
+          <h6 class="fw-semibold mb-2">More from <%= exam.shortName %></h6>
+          <a href="/library?exam=<%= exam.id %>" class="btn btn-sm btn-outline-primary w-100">Browse <%= exam.shortName %> resources</a>
+        </div>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<main class="container py-5">
+  <% if (success.length) { %><div class="alert alert-success"><%= success[0] %></div><% } %>
+  <h1 class="fw-bold mb-1">Admin Panel</h1>
+  <p class="text-muted mb-5">Manage resources, updates, and content on EduHub.</p>
+  <div class="row g-4">
+    <% [['Resources',resourceCount,'bi-file-earmark-text','/admin/resources','Manage all study resources'],['Updates',updateCount,'bi-bell','/admin/updates','Manage announcements'],['Exams',examCount,'bi-book','/exams','View all exams']].forEach(([label,count,icon,link,desc]) => { %>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <i class="bi <%= icon %> fs-2 text-primary mb-3 d-block"></i>
+          <h2 class="fw-bold"><%= count %></h2>
+          <h5><%= label %></h5>
+          <p class="text-muted small"><%= desc %></p>
+          <a href="<%= link %>" class="btn btn-primary">Manage <i class="bi bi-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</main>
+<%- include('../partials/footer') %>
